@@ -1,0 +1,119 @@
+extends header.pug 
+
+block content 
+    main.applications-main 
+        h1 Submitted Applications 
+        
+        .applications-card 
+            table.applications-table 
+                thead 
+                    tr 
+                        th Date 
+                        th Application ID 
+                        th Shelter ID 
+                        th Pet ID 
+                        th Pet Type 
+                        th Status 
+
+                tbody#applicationsTableBody 
+                    each app in applicationRows 
+                        tr 
+                            td= app.date 
+                            td 
+                                | #{app.applicationId}
+                                a.view-btn(href="/admin/applications?id=" + encodeURIComponent(app.applicationId)) View 
+                            td= app.shelterId 
+                            td= app.petId 
+                            td= app.petType 
+
+                            td(class="status-" + app.status)
+                                select.status-select(
+                                    class="status-" + app.status,
+                                    data-id=app.applicationId
+                                )
+                                    each status in statuses 
+                                        option(
+                                            value=status,
+                                            selected=status === app.status
+                                        )= status 
+        div.application-details-section
+            div.applications-card
+                div#applicationDetails
+                    if selectedApp && selectedPet 
+                        div.details-card
+                            table.details-layout 
+                                tr 
+                                    td.details-col 
+                                        h4 Application Info 
+                                        p 
+                                            strong Date Submitted: 
+                                            |  #{selectedApp.date}
+                                        p 
+                                            strong Status: 
+                                            |  #{selectedApp.status}
+                                        p 
+                                            strong Pet ID: 
+                                            |  #{selectedApp.petId}
+                                        p 
+                                            strong Shelter ID: 
+                                            |  #{selectedApp.shelterId}
+                                    td.details-col 
+                                        h4 Pet Requested 
+                                        table.pet-requested-layout 
+                                            tr
+                                                td.pet-text
+                                                    p
+                                                        strong Name:
+                                                        |  #{selectedPet.name}
+                                                    p
+                                                        strong Type:
+                                                        |  #{selectedPet.type}
+                                                    p
+                                                        strong Breed:
+                                                        |  #{selectedPet.breed}
+                                                    p
+                                                        strong Age:
+                                                        |  #{selectedPet.age}
+                                                    p
+                                                        strong Days at Shelter:
+                                                        |  #{selectedPet.daysAtShelter}
+
+                                                td.pet-image-cell
+                                                    img.pet-image(src="/" + selectedPet.image.replace(/^\/+/, ""), alt=selectedPet.name)
+
+                                tr
+                                    td.details-col(colspan="2")
+                                        h4 Applicant Information
+                                        p
+                                            strong Name:
+                                            |  #{selectedApp.name || ""}
+                                        p
+                                            strong Email:
+                                            |  #{selectedApp.email || ""}
+                                        p
+                                            strong Phone:
+                                            |  #{selectedApp.phone || ""}
+                                        p
+                                            strong Address:
+                                            |  #{selectedApp.address || ""}
+
+                                        h4 Household Details
+                                        p
+                                            strong Number of Residents:
+                                            |  #{selectedApp.residents || ""}
+                                        p
+                                            strong Current Pets:
+                                            |  #{selectedApp.currentPets || ""}
+                                        p
+                                            strong Experience Level:
+                                            |  #{selectedApp.experience || ""}
+                                        p
+                                            strong Pet Location:
+                                            |  #{selectedApp.location || ""}
+
+                                        h4 Support
+                                        p
+                                            strong Donation:
+                                            |  $#{selectedApp.donation || "0"}
+
+    script(src="/js/applications.js")

@@ -1,0 +1,126 @@
+
+extends header.pug
+
+block content
+    main.shelter-info-main
+        h1 Manage Shelter
+
+        section.shelter-information
+            h2 Shelter Information
+
+            form#shelterInfoForm
+                label(for="shelterId") Shelter ID
+                input#shelterId(
+                    type="text",
+                    value=shelter.id
+                )
+
+                label(for="shelterName") Shelter Name
+                input#shelterName(
+                    type="text",
+                    value=shelter.name
+                )
+
+                label(for="shelterCity") City
+                input#shelterCity(
+                    type="text",
+                    value=shelter.city
+                )
+
+                label(for="processingFee") Processing Fee
+                input#processingFee(
+                    type="number",
+                    min="0",
+                    step="0.01",
+                    value=shelter.processingFee
+                )
+
+                button(type="submit") Save Changes
+
+        section.pets-list
+            h2 List of Pets
+
+            .pets-table-container
+                table#petsTable
+                    thead
+                        tr
+                            th ID
+                            th Name
+                            th Type
+                            th Adoption Fee
+                            th Days at Shelter
+                            th Remove
+
+                    tbody
+                        each pet in shelter.pets
+                            tr(data-id=pet.id)
+                                td= pet.id
+                                td= pet.name
+                                td= pet.type
+                                td= pet.adoptionFee
+                                td= pet.daysAtShelter
+                                td
+                                    img.remove-pet(
+                                        src="/images/remove.svg",
+                                        alt="Remove Pet",
+                                        data-id=pet.id
+                                    )
+
+            button#newPetButton(type="button") New Pet
+
+
+        section.pet-details#petDetails(hidden)
+            h2 Pet Details
+
+            form#petDetailsForm
+                label(for="petId") Pet ID
+                input#petId(type="text", readonly)
+
+                label(for="petType") Type
+                select#petType
+                    option(value="Cat") Cat
+                    option(value="Dog") Dog
+                    option(value="Bird") Bird
+                    option(value="Reptile") Reptile
+                    option(value="Other") Other
+
+                label(for="petName") Name
+                input#petName(type="text")
+
+                label(for="petBreed") Breed
+                input#petBreed(type="text")
+
+                label(for="petAge") Age
+                input#petAge(type="number", min="0")
+
+                label(for="petAdoptionFee") Adoption Fee
+                input#petAdoptionFee(type="number", min="0", step="0.01")
+
+                label(for="petHealth") Health
+                textarea#petHealth
+
+                label(for="petTraits") Traits
+                input#petTraits(
+                    type="text",
+                    placeholder="Friendly, Energetic, Good with kids"
+                )
+
+                label Pet Image
+                img#petImagePreview(
+                    src="/images/unknownPet.jpg",
+                    alt="Pet Image"
+                )
+
+                label(for="petImageName") Image Name
+                input#petImageName(type="text", readonly)
+
+                label(for="petImageFile") Choose New Image
+                input#petImageFile(type="file", accept="image/*")
+
+                .pet-buttons
+                    button#savePetButton(type="submit") Save Changes
+                    button#cancelPetButton(type="button") Cancel
+    
+    script#shelterPetsData(type="application/json")!= JSON.stringify(shelter.pets).replace(/</g, '\\u003c')
+    script(src="/js/shelterInfo.js")
+

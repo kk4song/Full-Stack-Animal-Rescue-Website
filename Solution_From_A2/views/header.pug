@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        title New Home Animal Rescue
+        link(rel="stylesheet", href="/css/styles.css")
+        link(rel="stylesheet", href=pageCSS)
+
+    body
+        nav.main-nav
+            ul
+                li 
+                    a(href="/", class=activePage === "home" ? "active" : "") Home
+                li
+                    a(href="/browse", class=activePage === "browse" ? "active" : "") Browse Pets 
+                li
+                    a(href="/admin/shelters", class=activePage === "shelters" ? "active" : "") Shelters
+                li 
+                    a(href="/admin/applications", class=activePage === "applications" ? "active" : "") Applications 
+                li
+                    a(href="/about", class=activePage === "about" ? "active" : "") About Us
+
+        header.banner 
+            img.banner-img(src="/images/banner.jpg", alt="New Home Animal Rescue Banner")
+
+        block content 
+        
+        include footer.pug

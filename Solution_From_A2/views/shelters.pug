@@ -1,0 +1,43 @@
+extends header.pug 
+
+block content 
+    main.shelters-main 
+        h1 Manage Shelters 
+
+        section.shelters-list 
+            h2 Existing Shelters 
+
+            ul#sheltersList 
+                each shelter in shelters 
+                    li
+                        a(href="/admin/shelters/" + shelter.id)= shelter.name 
+                        img.remove-shelter(
+                            src="/images/remove.svg",
+                            alt="Remove Shelter",
+                            data-id=shelter.id
+                        )
+
+        section.add-shelter     
+            h2 Add a New Shelter 
+
+            form#addShelterForm
+                input#shelterName(
+                    type="text",
+                    placeholder="Shelter Name"
+                )
+
+                input#shelterCity(
+                    type="text",
+                    placeholder="City"
+                )
+
+                input#processingFee(
+                    type="number",
+                    placeholder="Processing Fee",
+                    min="0",
+                    step="0.01"
+                )
+
+                button(type="submit") Add Shelter 
+                
+    script(src="/js/shelters.js")

@@ -1,0 +1,49 @@
+extends header.pug 
+
+block content   
+    section#petDetailsContainer 
+        if pet 
+            .pet-detail-card 
+                img.pet-detail-image(src=pet.image, alt=pet.name)
+                h2= pet.name 
+                p #{pet.age} year old #{pet.breed} (#{pet.type})
+
+                p   
+                    strong Health: 
+                    |  #{pet.health}
+                
+                if pet.traits && pet.traits.length > 0
+                    ul 
+                        each trait in pet.traits 
+                            li= trait 
+                else 
+                    br
+                
+                p 
+                    strong Days at Shelter: 
+                    |  #{pet.daysAtShelter != null ? pet.daysAtShelter : "N/A"}
+
+                p 
+                    strong Views: 
+                    |  #{pet.views || 0}
+
+                hr
+
+                p 
+                    strong Adoption Fee: 
+                    |  $#{pet.adoptionFee}
+
+                p 
+                    strong Processing Fee: 
+                    |  $#{processingFee}
+
+                p 
+                    strong Total (before taxes):
+                    |  $#{totalFee}
+
+                a.apply-button(href=applyUrl) Apply to Adopt this Pet 
+        else 
+            p.error Pet not found.
+
+    a.back-link(href="/browse?shelterId=" + encodeURIComponent(shelterId)) Back to Browsing
+

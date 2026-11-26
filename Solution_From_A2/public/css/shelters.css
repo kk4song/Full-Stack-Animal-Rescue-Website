@@ -1,0 +1,72 @@
+
+.shelters-main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.shelters-main h1 {
+    margin-bottom: 30px;
+}
+
+.shelters-list,
+.add-shelter {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+#sheltersList {
+    list-style: none;
+    padding: 0;
+}
+
+#sheltersList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+#sheltersList a {
+    color: #333;
+    text-decoration: none;
+}
+
+#sheltersList a:hover {
+    text-decoration: underline;
+}
+
+.remove-shelter {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+#addShelterForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#addShelterForm input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#addShelterForm button {
+    padding: 12px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#addShelterForm button:hover {
+    background: #555;
+}

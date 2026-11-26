@@ -1,0 +1,33 @@
+
+extends header.pug
+
+block content
+    section.shelter-select
+        h2 Select a Shelter
+
+        select#shelterDropdown
+            option(value="") -- No Shelter Selected --
+            each shelter in shelters
+                option(
+                    value=shelter.id,
+                    selected=shelter.id === selectedShelterId
+                )= shelter.name
+
+    section#petTypeBar.pet-type-bar.hidden
+        button.active(type="button", data-type="All") All
+        button(type="button", data-type="Cat") Cats
+        button(type="button", data-type="Dog") Dogs
+        button(type="button", data-type="Bird") Birds
+        button(type="button", data-type="Reptile") Reptiles
+        button(type="button", data-type="Other") Other
+
+    section#petContainer.pet-grid
+
+    if selectedShelter
+        script.
+            const initialShelter = !{JSON.stringify(selectedShelter).replace(/</g, '\\u003c')};
+    else
+        script.
+            const initialShelter = null;
+
+    script(src="/js/browse.js")

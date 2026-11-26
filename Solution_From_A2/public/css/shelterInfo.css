@@ -1,0 +1,119 @@
+
+.shelter-info-main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.shelter-info-main h1 {
+    margin-bottom: 30px;
+}
+
+.shelter-information,
+.pets-list,
+.pet-details {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.shelter-info-main h2 {
+    margin-bottom: 20px;
+}
+
+/* Shelter and pet forms */
+#shelterInfoForm,
+#petDetailsForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#shelterInfoForm input,
+#petDetailsForm input,
+#petDetailsForm select,
+#petDetailsForm textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#petDetailsForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Buttons */
+.shelter-info-main button {
+    padding: 12px 20px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.shelter-info-main button:hover {
+    background: #555;
+}
+
+/* Scrollable pet table */
+.pets-table-container {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+#petsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#petsTable th,
+#petsTable td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#petsTable tbody tr {
+    cursor: pointer;
+}
+
+#petsTable tbody tr:hover {
+    background: #f0f0f0;
+}
+
+.remove-pet {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.remove-pet:hover {
+    opacity: 0.6;
+}
+
+#newPetButton {
+    margin-top: 20px;
+}
+
+/* Pet image preview */
+#petImagePreview {
+    width: 180px;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+/* Pet form buttons */
+.pet-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* Keep Pet Details hidden until selected */
+[hidden] {
+    display: none !important;
+}
