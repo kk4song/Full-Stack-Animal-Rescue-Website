@@ -1,4 +1,0 @@
-COMP2406 - Assignment 3
-Kelly Song 101369816
-
-PROJECT OVERVIEW
